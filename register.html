@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizScore Rwanda | Create account</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <a class="auth-brand" href="index.html">
+    <div class="logo">B</div>
+    <div><strong>BizScore Rwanda</strong><span>Responsible MSME credit readiness</span></div>
+  </a>
+
+  <main class="auth-shell">
+    <section class="auth-info">
+      <span class="pill">Create a prototype profile</span>
+      <h1>Start building a clearer financial story.</h1>
+      <p>Create a simple account and begin assessing credit readiness for your business.</p>
+      <ul class="check-list compact">
+        <li>Save recent readiness checks.</li>
+        <li>Receive practical borrowing guidance.</li>
+        <li>Print a summary for discussion.</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <h2>Create account</h2>
+      <p class="muted">Complete the fields below.</p>
+
+      <form id="registerForm">
+        <label>
+          <span>Full name</span>
+          <input id="registerName" type="text" placeholder="Your full name" required />
+        </label>
+        <label>
+          <span>Email address</span>
+          <input id="registerEmail" type="email" placeholder="name@example.com" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="registerPassword" type="password" minlength="6" placeholder="At least 6 characters" required />
+        </label>
+        <label>
+          <span>Confirm password</span>
+          <input id="registerConfirm" type="password" minlength="6" placeholder="Repeat password" required />
+        </label>
+
+        <div id="registerMessage" class="form-message hidden"></div>
+        <button class="button primary full" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already registered? <a href="login.html">Log in</a></p>
+      <p class="security-note">Demo only: use no real or sensitive password because this prototype stores data locally in the browser.</p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

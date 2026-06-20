@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BizScore Rwanda credit-readiness dashboard prototype." />
+  <title>BizScore Rwanda | Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <a class="brand-link" href="index.html">
+      <div class="logo">B</div>
+      <div>
+        <strong>BizScore Rwanda</strong>
+        <span>Credit-readiness dashboard</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <button id="languageBtn" class="button secondary small">Kinyarwanda</button>
+      <div class="user-chip">
+        <div id="userInitial" class="user-avatar">U</div>
+        <div><strong id="userName">User</strong><span>Prototype account</span></div>
+      </div>
+      <button id="logoutBtn" class="button outline small">Log out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="dashboard-welcome">
+      <div>
+        <span class="pill">MSME credit-readiness prototype</span>
+        <h1 id="welcomeTitle">Assess a business responsibly</h1>
+        <p id="welcomeText">Enter key monthly figures to receive an illustrative readiness score and borrowing guidance.</p>
+      </div>
+      <div class="quick-stat">
+        <span>Checks saved</span>
+        <strong id="savedCount">0</strong>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <form id="scoreForm" class="card form-card">
+        <div class="section-heading">
+          <div>
+            <span class="step">Step 1</span>
+            <h2 id="formTitle">Enter business information</h2>
+          </div>
+          <button type="button" id="demoBtn" class="button secondary small">Load demo</button>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            <span id="businessNameLabel">Business name</span>
+            <input id="businessName" type="text" placeholder="Example: Aline Fashion Shop" required />
+          </label>
+
+          <label>
+            <span id="sectorLabel">Business sector</span>
+            <select id="sector" required>
+              <option value="">Choose sector</option>
+              <option>Retail and trade</option>
+              <option>Agriculture</option>
+              <option>Manufacturing</option>
+              <option>Transport</option>
+              <option>Hospitality</option>
+              <option>Technology</option>
+              <option>Professional services</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            <span id="salesLabel">Average monthly sales (RWF)</span>
+            <input id="sales" type="number" min="0" step="1000" placeholder="1500000" required />
+          </label>
+
+          <label>
+            <span id="expensesLabel">Average monthly expenses (RWF)</span>
+            <input id="expenses" type="number" min="0" step="1000" placeholder="950000" required />
+          </label>
+
+          <label>
+            <span id="savingsLabel">Monthly business savings (RWF)</span>
+            <input id="savings" type="number" min="0" step="1000" placeholder="150000" required />
+          </label>
+
+          <label>
+            <span id="existingDebtLabel">Existing monthly debt payment (RWF)</span>
+            <input id="existingDebt" type="number" min="0" step="1000" placeholder="100000" required />
+          </label>
+
+          <label>
+            <span id="loanLabel">Requested loan amount (RWF)</span>
+            <input id="loanAmount" type="number" min="0" step="1000" placeholder="3000000" required />
+          </label>
+
+          <label>
+            <span id="monthsLabel">Preferred repayment period (months)</span>
+            <input id="months" type="number" min="1" max="60" value="12" required />
+          </label>
+        </div>
+
+        <div class="assumption">
+          Prototype assumption: estimated annual interest rate is 18%, using a simplified monthly repayment estimate.
+        </div>
+
+        <button id="calculateBtn" class="button primary full" type="submit">Calculate my BizScore</button>
+      </form>
+
+      <section class="card result-card" aria-live="polite">
+        <div class="section-heading">
+          <div>
+            <span class="step">Step 2</span>
+            <h2 id="resultTitle">Credit-readiness result</h2>
+          </div>
+          <button id="printBtn" class="button secondary small" type="button" disabled>Print summary</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📊</div>
+          <h3>Your score will appear here</h3>
+          <p>Complete the form and calculate your BizScore.</p>
+        </div>
+
+        <div id="resultContent" class="hidden">
+          <div class="score-wrap">
+            <div id="scoreCircle" class="score-circle">
+              <span id="scoreValue">0</span>
+              <small>/100</small>
+            </div>
+            <div>
+              <p class="muted no-margin">Readiness category</p>
+              <h3 id="category">—</h3>
+              <p id="summaryText"></p>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span>Monthly cash surplus</span>
+              <strong id="cashSurplus">RWF 0</strong>
+            </div>
+            <div class="metric">
+              <span>Estimated new loan payment</span>
+              <strong id="newPayment">RWF 0</strong>
+            </div>
+            <div class="metric">
+              <span>Total debt burden</span>
+              <strong id="debtBurden">0%</strong>
+            </div>
+            <div class="metric">
+              <span>Savings ratio</span>
+              <strong id="savingsRatio">0%</strong>
+            </div>
+          </div>
+
+          <div class="recommendation-box">
+            <h3>Responsible borrowing guidance</h3>
+            <ul id="recommendations"></ul>
+          </div>
+
+          <div class="disclaimer">
+            BizScore is a prototype decision-support tool. It does not approve loans and does not replace a formal lender assessment.
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="card records-card">
+      <div class="section-heading">
+        <div>
+          <span class="step">Step 3</span>
+          <h2>Recent business checks</h2>
+        </div>
+        <button id="clearHistoryBtn" class="button secondary small">Clear history</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="muted">No saved checks yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer compact-footer">
+    <p>BizScore Rwanda • Hackathon prototype • Inclusive and responsible MSME credit</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

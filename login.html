@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizScore Rwanda | Log in</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <a class="auth-brand" href="index.html">
+    <div class="logo">B</div>
+    <div><strong>BizScore Rwanda</strong><span>Responsible MSME credit readiness</span></div>
+  </a>
+
+  <main class="auth-shell">
+    <section class="auth-info">
+      <span class="pill">Prototype access</span>
+      <h1>Welcome back to BizScore Rwanda.</h1>
+      <p>Log in to assess a business, review recent checks and print a credit-readiness summary.</p>
+      <div class="demo-box">
+        <strong>Demo account</strong>
+        <span>Email: demo@bizscore.rw</span>
+        <span>Password: Demo123</span>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <h2>Log in</h2>
+      <p class="muted">Use your prototype account to continue.</p>
+
+      <form id="loginForm">
+        <label>
+          <span>Email address</span>
+          <input id="loginEmail" type="email" placeholder="name@example.com" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="loginPassword" type="password" placeholder="Enter password" required />
+        </label>
+
+        <div id="loginMessage" class="form-message hidden"></div>
+        <button class="button primary full" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-switch">No account? <a href="register.html">Create one</a></p>
+      <p class="security-note">Demo only: this static prototype stores account data in the browser and is not production authentication.</p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
